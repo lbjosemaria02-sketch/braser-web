@@ -125,6 +125,11 @@ form { background: #fff; border: 1px solid var(--line); border-radius: 10px; pad
 .field { display: grid; gap: 6px; }
 label { font-weight: 600; font-size: 15px; color: var(--ink); }
 label i { font-style: normal; font-weight: 400; color: var(--muted); }
+/* siempre en claro, aunque el ordenador o el navegador estén en modo oscuro */
+:root { color-scheme: light; color-scheme: only light; }
+select, option, input, textarea { color-scheme: light; color-scheme: only light; }
+option { background-color: #fff; color: #161616; }
+option:disabled { color: #8a8a8a; }
 input, select, textarea { font: 16px "Barlow", Arial, sans-serif; color: var(--ink); width: 100%; border: 1px solid #cfcfcf; border-radius: 6px; padding: 12px 14px; background: #fff; }
 textarea { min-height: 120px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,90,31,.15); }
@@ -181,6 +186,10 @@ input[type=file]::file-selector-button { font: 600 15px "Barlow", Arial, sans-se
   .grid, .facts { grid-template-columns: 1fr 1fr; }
   .how .wrap, .quote .wrap, .other .wrap { grid-template-columns: 1fr; gap: 44px; }
   .footer .wrap { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .menu { gap: 20px; }
+  .menu a { font-size: 16px; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }

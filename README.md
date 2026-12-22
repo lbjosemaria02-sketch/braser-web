@@ -8,8 +8,14 @@ Web estática (HTML, CSS y un poco de JavaScript). No necesita servidor ni base 
 | --- | --- |
 | `index.html` | La página principal |
 | `aviso-legal.html` y `privacidad.html` | Textos legales (**hay que rellenar tu NIF y la dirección**, están marcados en amarillo) |
+| `productos.html` | Listado de productos propios |
+| `estanteria-acero.html` | Ficha de la estantería a medida, con el calculador de precio y peso |
+| `pago-recibido.html` | A donde vuelve el cliente después de pagar en Square |
+| `condiciones-venta.html` | Condiciones de venta de los productos |
 | `404.html` | Página de error si alguien entra en un enlace que no existe |
 | `css/style.css` | Colores, tamaños y diseño |
+| `css/productos.css` | Diseño de los productos |
+| `js/estanteria.js` | Precios, envío, enlaces de pago y pedido de la estantería |
 | `js/main.js` | Menú del móvil, vídeo de portada y comprobación del formulario de presupuesto |
 | `img/` | Logo, fotos de portada (`portada.jpg` y `portada-movil.jpg`), dibujos de los servicios, icono e imagen para compartir |
 | `video/` | Vídeo de portada: `portada.mp4` (ordenador, horizontal) y `portada-movil.mp4` (móvil, vertical) |
@@ -62,3 +68,16 @@ El formulario manda cada solicitud a **info@braser.es** a través de FormSubmit 
 3. A partir de ahí, todas las solicitudes llegan solas. Las que se manden antes de activarlo se pierden.
 
 Si FormSubmit te da en ese correo una dirección con letras y números en lugar de tu email, puedes ponerla en `index.html` (en `action="https://formsubmit.co/..."`) para que tu correo no aparezca en el código de la web.
+
+## Estantería a medida: precios, envío y pagos
+
+Todo está al principio de `js/estanteria.js`:
+
+- **`PUNTOS`**: precios con IVA de cuatro estanterías de referencia, según los m² de chapa. El resto se calcula en proporción.
+- **`EXTRA_M2`**: lo que cuesta cada m² de más en las grandes.
+- **`TARIFAS`**: los precios que se usan. El cálculo se lleva al más cercano, para no necesitar un enlace por cada medida.
+- **`MEDIDAS`**: las medidas de los desplegables. La primera y la última marcan el mínimo y el máximo de «Otra medida».
+- **`ENVIO`** y **`PROVINCIAS`**: el precio del envío y las provincias donde es gratis (las que llevan `true`).
+- **`ENLACES`**: un enlace de pago de Square por cada importe total. Pega el enlace entre las comillas de su importe. Si falta alguno, el pedido llega igual por correo y el cliente recibe el aviso de que le mandarás el enlace.
+
+Cada pedido llega a info@braser.es con las medidas, el total y los datos de entrega **antes** de que el cliente pague. Comprueba en Square que está pagado antes de fabricar.
