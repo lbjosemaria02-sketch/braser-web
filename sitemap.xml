@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://braser.es/</loc></url>
-  <url><loc>https://braser.es/productos.html</loc></url>
-  <url><loc>https://braser.es/estanteria-acero.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://braser.es/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://braser.es/productos.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url>
+    <loc>https://braser.es/estanteria-acero.html</loc><lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://braser.es/img/productos/estanteria-industrial-acero-grande.jpg</image:loc></image:image>
+    <image:image><image:loc>https://braser.es/img/productos/estanteria-industrial-lateral-grande.jpg</image:loc></image:image>
+    <image:image><image:loc>https://braser.es/img/productos/estanteria-industrial-detalle-esquina-grande.jpg</image:loc></image:image>
+  </url>
 </urlset>

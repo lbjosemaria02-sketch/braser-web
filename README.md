@@ -81,3 +81,10 @@ Todo está al principio de `js/estanteria.js`:
 - **`ENLACES`**: un enlace de pago de Square por cada importe total. Pega el enlace entre las comillas de su importe. Si falta alguno, el pedido llega igual por correo y el cliente recibe el aviso de que le mandarás el enlace.
 
 Cada pedido llega a info@braser.es con las medidas, el total y los datos de entrega **antes** de que el cliente pague. Comprueba en Square que está pagado antes de fabricar.
+
+## Búsquedas a las que apunta cada página
+
+- `estanteria-acero.html`: estantería industrial, estantería metálica a medida, mueble para vinilos y tocadiscos, separador de ambientes.
+- `productos.html`: muebles de estilo industrial.
+
+Si cambias el título o el `<h1>` de una de estas páginas, deja esas palabras. Después, en Search Console, inspecciona la URL y pulsa «Solicitar indexación».

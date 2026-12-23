@@ -88,6 +88,12 @@
 .pliegues details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 .pliegues p { padding-bottom: 12px; font-size: 15.5px; }
 
+.usos { margin-top: 72px; }
+.usos h2 { font-size: 24px; font-weight: 400; }
+.usos > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 22px; }
+.usos > div > div { border-top: 1px solid var(--ink); padding-top: 16px; }
+.usos h3 { font-size: 18px; font-weight: 500; }
+.usos p { margin-top: 6px; font-size: 16px; }
 .idea { margin-top: 72px; padding: 44px 24px; background: #f4f2ef; text-align: center; }
 .idea h2 { font-size: 24px; font-weight: 400; }
 .idea p { margin-top: 8px; }
@@ -158,6 +164,8 @@ dialog { color: var(--text); }
   .config { order: 4; }
   .dibujo text { font-size: 21px; }
   .pliegues { order: 5; }
+  .usos { margin-top: 48px; }
+  .usos > div { grid-template-columns: 1fr; gap: 24px; }
   .idea { margin: 44px -24px 0; }
   .con-barra { padding-bottom: 74px; }
   .con-barra .call { display: none; }
