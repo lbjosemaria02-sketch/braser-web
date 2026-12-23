@@ -20,13 +20,14 @@
 /* ---------- ficha ---------- */
 .ficha { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 56px; align-items: start; }
 
-.galeria { position: relative; display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 14px; }
-.minis { display: grid; gap: 8px; align-content: start; }
+.galeria { position: relative; display: grid; grid-template: auto auto / 68px minmax(0, 1fr); gap: 14px; }
+/* las miniaturas nunca son más altas que la foto: si no caben, encogen */
+.minis { position: absolute; inset: 0; grid-area: 1 / 1 / 2 / 2; display: grid; grid-auto-rows: minmax(0, 70px); gap: 8px; align-content: start; }
 .minis button { border: 1px solid transparent; padding: 0; background: none; cursor: pointer; opacity: .6; transition: opacity .2s; }
 .minis button[aria-current=true] { border-color: var(--ink); opacity: 1; }
 .minis button:hover { opacity: 1; }
-.minis img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.visor { position: relative; min-width: 0; }
+.minis img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.visor { position: relative; min-width: 0; grid-area: 1 / 2; }
 .carrusel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #e9e4dd; }
 .carrusel::-webkit-scrollbar { display: none; }
 .carrusel button { flex: 0 0 100%; scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: zoom-in; }
