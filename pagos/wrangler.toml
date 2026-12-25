@@ -1,0 +1,22 @@
+# Servicio de pagos de braser.es (Cloudflare Workers).
+# La clave SQUARE_TOKEN no va aquí: se pone como secreto en el panel de Cloudflare.
+name = "braser-pagos"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = true
+
+[vars]
+SQUARE_API = "https://connect.squareup.com"
+SQUARE_LOCAL = ""
+ORIGENES = "https://braser.es,https://www.braser.es"
+
+# Copia para probar con dinero de mentira
+[env.pruebas]
+name = "braser-pagos-pruebas"
+
+[env.pruebas.vars]
+SQUARE_API = "https://connect.squareupsandbox.com"
+SQUARE_LOCAL = ""
+ORIGENES = "https://braser.es,https://www.braser.es"

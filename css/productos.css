@@ -133,6 +133,21 @@ dialog { color: var(--text); }
 .pedido .cp { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; }
 .acepto { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; line-height: 1.45; }
 .acepto input { width: 20px; height: 20px; margin: 1px 0 0; padding: 0; flex: none; accent-color: var(--ink); }
+.pedido .marca { display: block; width: 130px; height: auto; margin: 3px 0 26px; }
+.pedido .que { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; }
+.pedido .que h2 { padding-right: 0; }
+.pedido .que .resumen { margin-top: 4px; line-height: 1.45; }
+.pagar { border: 0; padding: 0; margin: 4px 0 0; min-width: 0; }
+.pagar legend { padding: 0 0 8px; font-weight: 600; font-size: 15px; color: var(--ink); }
+.via { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; border: 1px solid #cfcfcf; cursor: pointer; font-weight: 400; line-height: 1.4; }
+.via + .via, .caja + .via { border-top: 0; }
+.via input { width: 20px; height: 20px; margin: 1px 0 0; padding: 0; flex: none; accent-color: var(--ink); }
+.via input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; box-shadow: none; }
+.via b { display: block; font-weight: 600; color: var(--ink); }
+.via small { font-size: 14.5px; color: var(--muted); }
+.caja { border: 1px solid #cfcfcf; border-top: 0; padding: 14px 14px 12px; }
+.caja #tarjeta { min-height: 89px; }
+.caja p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
 .pedido .negro { margin-top: 4px; }
 .pedido .fallo { margin-top: 0; }
 .hecho { padding-top: 10px; }

@@ -1,66 +1,16 @@
 (function () {
   "use strict";
 
-  /* =====================================================================
-     PRECIOS Y MEDIDAS: lo que se toca para ajustar la estantería
-     ===================================================================== */
-
-  /* Precio (IVA incluido) según los metros cuadrados de chapa, contados siempre
-     como si el fondo fuera de 40. Entre un punto y el siguiente va en proporción.
-       2,4 m² = 100 × 100 cm, 2 filas × 2 columnas
-       3,4 m² = 150 × 100 cm, 2 filas × 3 columnas
-       4,8 m² = 200 × 100 cm, 3 filas × 3 columnas
-       5,6 m² = 200 × 150 cm, 3 filas × 3 columnas */
-  var PUNTOS = [[2.4, 1200], [3.4, 1500], [4.8, 1999], [5.6, 2300]];
-  var EXTRA_M2 = 250;      /* cada m² de más a partir del último punto */
-  /* El resultado se lleva a la tarifa más cercana, para no necesitar un enlace de
-     Square por cada medida. El fondo (40 a 48) no cambia el precio. */
-  var TARIFAS = [1200, 1500, 1700, 1999, 2300, 2600, 2900];
-
-  var ESPESOR = 4;         /* mm, para el peso */
-  var DENSIDAD = 7.85;     /* kg por m² y mm de acero */
-
-  var ENVIO = 300;
-  /* provincia: [dos primeras cifras del código postal, envío gratis] */
-  var PROVINCIAS = {
-    "A Coruña": ["15"], "Álava": ["01"], "Albacete": ["02"], "Alicante": ["03"], "Almería": ["04"], "Asturias": ["33"],
-    "Ávila": ["05"], "Badajoz": ["06", true], "Barcelona": ["08"], "Bizkaia": ["48"], "Burgos": ["09"], "Cáceres": ["10", true],
-    "Cádiz": ["11"], "Cantabria": ["39"], "Castellón": ["12"], "Ciudad Real": ["13"], "Córdoba": ["14"], "Cuenca": ["16"],
-    "Gipuzkoa": ["20"], "Girona": ["17"], "Granada": ["18"], "Guadalajara": ["19"], "Huelva": ["21", true], "Huesca": ["22"],
-    "Jaén": ["23"], "La Rioja": ["26"], "León": ["24"], "Lleida": ["25"], "Lugo": ["27"], "Madrid": ["28"], "Málaga": ["29"],
-    "Murcia": ["30"], "Navarra": ["31"], "Ourense": ["32"], "Palencia": ["34"], "Pontevedra": ["36"], "Salamanca": ["37"],
-    "Segovia": ["40"], "Sevilla": ["41", true], "Soria": ["42"], "Tarragona": ["43"], "Teruel": ["44"], "Toledo": ["45"],
-    "Valencia": ["46"], "Valladolid": ["47"], "Zamora": ["49"], "Zaragoza": ["50"]
-  };
-
-  /* Enlaces de pago de Square, uno por importe total (precio + envío).
-     Con estos 11 se cubren todas las combinaciones. Mientras un importe no tenga
-     enlace, el pedido llega igual por correo y el enlace se manda a mano. */
-  var ENLACES = {
-    1200: "",
-    1500: "",
-    1700: "",
-    1800: "",
-    1999: "",
-    2000: "",
-    2299: "",
-    2300: "",
-    2600: "",
-    2900: "",
-    3200: ""
-  };
-
-  /* ===================================================================== */
+  /* los precios, las medidas y el envío están en js/tarifas.js */
+  var T = window.BRASER_TARIFAS, MEDIDAS = T.MEDIDAS, PROVINCIAS = T.PROVINCIAS, ENVIO = T.ENVIO;
+  var calcular = T.calcular, describir = T.describir, euros = T.euros, cm = T.cm;
 
   var $ = function (id) { return document.getElementById(id); };
-  var euros = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; };
   var decimal = function (n) { return (Math.floor(n * 10) / 10).toString().replace(".", ","); };
-  var cm = function (n) { return String(n).replace(".", ","); };
   var opcion = function (sel, valor, texto) { var o = document.createElement("option"); o.value = valor; o.textContent = texto; sel.appendChild(o); };
 
   /* ---------- desplegables ---------- */
   /* medidas de serie y, al final, la que ponga el cliente entre el mínimo y el máximo */
-  var MEDIDAS = { ancho: [100, 150, 200], alto: [100, 150], fondo: [40, 48] };
   Object.keys(MEDIDAS).forEach(function (id) {
     MEDIDAS[id].forEach(function (n) { opcion($(id), n, n + " cm"); });
     opcion($(id), "otra", "Otra medida");
@@ -87,27 +37,6 @@
     if ($(id).value !== "otra") return +$(id).value;
     var lista = MEDIDAS[id], n = Math.round(parseFloat(String($(id + "-otra").value).replace(",", ".")) * 10) / 10;
     return n >= lista[0] && n <= lista[lista.length - 1] ? n : NaN;
-  }
-
-  function precio(m2) {
-    var u = PUNTOS[PUNTOS.length - 1], p = u[1] + (m2 - u[0]) * EXTRA_M2;
-    for (var k = 1; k < PUNTOS.length; k++) {
-      var a = PUNTOS[k - 1], b = PUNTOS[k];
-      if (m2 <= b[0]) { p = a[1] + (m2 - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); break; }
-    }
-    return TARIFAS.reduce(function (cerca, t) { return Math.abs(t - p) < Math.abs(cerca - p) ? t : cerca; });
-  }
-
-  function calcular(c) {
-    /* laterales y divisores + baldas, incluidas la de arriba y la de abajo */
-    var largo = (c.columnas + 1) * c.alto + (c.filas + 1) * c.ancho, m2 = largo * c.fondo / 10000;
-    var e = ESPESOR / 10;
-    return {
-      precio: precio(largo * 40 / 10000),
-      peso: Math.round(m2 * ESPESOR * DENSIDAD),
-      huecoAncho: (c.ancho - (c.columnas + 1) * e) / c.columnas,
-      huecoAlto: (c.alto - (c.filas + 1) * e) / c.filas
-    };
   }
 
   var actual = null;
@@ -221,11 +150,6 @@
     $("plano").setAttribute("aria-label", "Dibujo a escala: " + describir(c));
   }
 
-  function describir(c) {
-    return cm(c.ancho) + " × " + cm(c.alto) + " × " + cm(c.fondo) + " cm, " + c.filas + " filas por " + c.columnas + " columnas, " +
-      (c.apoyo === "pared" ? "colgada en la pared" : "patas de " + c.apoyo + " cm");
-  }
-
   $("opciones").addEventListener("change", pintar);
   $("opciones").addEventListener("input", function (ev) { if (ev.target.type === "number") pintar(ev); });
 
@@ -294,6 +218,11 @@
 
   /* ---------- pedido ---------- */
   var pedido = $("pedido"), form = $("form-pedido"), enviar = $("enviar");
+  var PAGO = window.BRASER_PAGO, PREVIA = window.BRASER_PREVIA, cobrando = false;
+  var via = function () { return form.elements.pago.value; };
+  /* con tarjeta se paga aquí mismo si Square está conectado (js/pago.js) */
+  var aqui = function () { return via() === "tarjeta" && (PAGO.activo || PREVIA); };
+
   function abrir() {
     if (!actual) return;
     if (!actual.provincia) {
@@ -313,24 +242,73 @@
     $("p-envio").textContent = (actual.envio ? euros(actual.envio) : "Gratis") + " (" + actual.provincia + ")";
     $("p-total").textContent = euros(actual.total);
     $("p-err").textContent = "";
-    rotulo();
     pedido.showModal();
+    elegir();
   }
-  var conPago = function () { return !!(ENLACES[actual.total] || window.BRASER_PREVIA); };
-  function rotulo() { enviar.disabled = false; enviar.textContent = conPago() ? "Pagar " + euros(actual.total) : "Enviar pedido"; }
+
+  function rotulo() { enviar.disabled = false; enviar.textContent = aqui() ? "Pagar " + euros(actual.total) : "Enviar pedido"; }
+  function elegir() {
+    $("caja-tarjeta").hidden = !aqui();
+    $("p-err").textContent = "";
+    rotulo();
+    if (!aqui() || PREVIA) return;
+    enviar.disabled = true;
+    PAGO.montar("#tarjeta").then(function () { if (!cobrando) rotulo(); }, function () {
+      if (!aqui()) return;
+      $("p-err").textContent = "No se ha podido cargar el pago con tarjeta. Vuelve a intentarlo, elige transferencia o llámanos al 655 33 19 55.";
+    });
+  }
+  if (PAGO.activo || PREVIA) $("t-tarjeta").textContent = "Pagas ahora, sin salir de esta página.";
+  [].forEach.call(form.elements.pago, function (r) { r.addEventListener("change", elegir); });
+
   $("comprar").addEventListener("click", abrir);
   $("comprar-barra").addEventListener("click", abrir);
-  $("cerrar-pedido").addEventListener("click", function () { pedido.close(); });
-  pedido.addEventListener("click", function (ev) { if (ev.target === pedido) pedido.close(); });
+  /* mientras se está cobrando no se puede cerrar */
+  var cerrar = function () { if (!cobrando) pedido.close(); };
+  $("cerrar-pedido").addEventListener("click", cerrar);
+  pedido.addEventListener("click", function (ev) { if (ev.target === pedido) cerrar(); });
+  pedido.addEventListener("cancel", function (ev) { if (cobrando) ev.preventDefault(); });
   pedido.addEventListener("close", function () { form.hidden = false; $("hecho").hidden = true; });
+  window.addEventListener("beforeunload", function (ev) { if (cobrando) { ev.preventDefault(); ev.returnValue = ""; } });
 
-  function terminado(titulo, texto) {
+  function terminado(titulo, texto, recibo) {
     $("h-titulo").textContent = titulo; $("h-texto").textContent = texto;
+    $("h-recibo").hidden = !recibo; if (recibo) $("h-recibo").firstElementChild.href = recibo;
     form.hidden = true; $("hecho").hidden = false; pedido.scrollTop = 0;
+  }
+
+  /* El número de pedido se mantiene mientras no cambie nada: así, si un pago falla y se
+     repite, Square lo ve como el mismo pedido y no deja pagarlo dos veces. */
+  var ultimo = { firma: "", ref: "" };
+  function numero(firma) {
+    if (firma !== ultimo.firma) ultimo = { firma: firma, ref: "E" + Date.now().toString(36).toUpperCase() };
+    return ultimo.ref;
+  }
+
+  /* correo con el pedido para BRASER y respuesta automática para el cliente */
+  function avisar(c, ref, val, pago, respuesta) {
+    var datos = new FormData();
+    var pon = function (k, v) { datos.append(k, v); };
+    pon("_subject", (PAGO.pruebas ? "PRUEBA. " : "") + "Pedido " + ref + ": estantería " + cm(c.ancho) + " × " + cm(c.alto) + " cm, " + euros(c.total));
+    pon("_template", "table");
+    pon("_autoresponse", "Hola, hemos recibido tu pedido " + ref + " en BRASER: estantería de acero de " + describir(c) + ". Total: " + euros(c.total) + ", IVA incluido. " + respuesta + " Se fabrica por encargo: lo normal es un mes, y te confirmamos la fecha de entrega por email. Si tienes cualquier duda, llámanos al 655 33 19 55.");
+    pon("_honey", val("_honey"));
+    pon("pedido", ref);
+    pon("pago", pago);
+    pon("ancho", cm(c.ancho) + " cm"); pon("alto", cm(c.alto) + " cm"); pon("fondo", cm(c.fondo) + " cm");
+    pon("filas", c.filas); pon("columnas", c.columnas);
+    pon("apoyo", c.apoyo === "pared" ? "Colgada en la pared" : "Patas de " + c.apoyo + " cm de alto (tubo 60 × 60)");
+    pon("peso", c.peso + " kg"); pon("precio", euros(c.precio)); pon("envio", c.envio ? euros(c.envio) : "Gratis"); pon("total", euros(c.total));
+    ["nombre", "email", "telefono", "direccion", "cp", "localidad"].forEach(function (k) { pon(k, val(k)); });
+    pon("provincia", c.provincia); pon("observaciones", val("observaciones") || "-");
+    return fetch("https://formsubmit.co/ajax/info@braser.es", { method: "POST", headers: { Accept: "application/json" }, body: datos, keepalive: true })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || String(j.success) !== "true") throw new Error("formsubmit"); });
   }
 
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (enviar.disabled) return;
     var val = function (n) { return (form.elements[n].value || "").trim(); };
     var fallo = function (msg, campo) { $("p-err").textContent = msg; form.elements[campo].focus(); };
     if (!val("nombre")) return fallo("Pon tu nombre y apellidos.", "nombre");
@@ -343,41 +321,54 @@
     if (!form.elements.acepto.checked) return fallo("Tienes que aceptar las condiciones de venta.", "acepto");
     $("p-err").textContent = "";
 
-    if (window.BRASER_PREVIA) {
-      return terminado("Hasta aquí llega la vista previa", "En la web de verdad, ahora te llegaría el pedido por correo y se abriría Square para pagar " + euros(actual.total) + ". No se ha enviado ni cobrado nada.");
+    if (PREVIA) {
+      return terminado("Hasta aquí llega la vista previa", aqui() ?
+        "En la web de verdad, ahora se cobrarían " + euros(actual.total) + " en la tarjeta y verías aquí la confirmación y el recibo. No se ha enviado ni cobrado nada." :
+        "En la web de verdad, ahora te llegaría el pedido por correo y le mandarías al cliente el número de cuenta. No se ha enviado nada.");
     }
 
-    var c = actual, enlace = ENLACES[c.total], ref = "E" + Date.now().toString(36).toUpperCase();
-    var datos = new FormData();
-    var pon = function (k, v) { datos.append(k, v); };
-    pon("_subject", "Pedido " + ref + ": estantería " + cm(c.ancho) + " × " + cm(c.alto) + " cm, " + euros(c.total));
-    pon("_template", "table");
-    pon("_autoresponse", "Hola, hemos recibido tu pedido " + ref + " en BRASER: estantería de acero de " + describir(c) + ". Total: " + euros(c.total) + ", IVA incluido. " + (enlace ? "" : "En breve te mandamos el enlace de pago. ") + "Se fabrica por encargo: lo normal es un mes, y te confirmamos la fecha de entrega por email. Si tienes cualquier duda, llámanos al 655 33 19 55.");
-    pon("_honey", val("_honey"));
-    pon("pedido", ref);
-    pon("ancho", cm(c.ancho) + " cm"); pon("alto", cm(c.alto) + " cm"); pon("fondo", cm(c.fondo) + " cm");
-    pon("filas", c.filas); pon("columnas", c.columnas);
-    pon("apoyo", c.apoyo === "pared" ? "Colgada en la pared" : "Patas de " + c.apoyo + " cm de alto (tubo 60 × 60)");
-    pon("peso", c.peso + " kg"); pon("precio", euros(c.precio)); pon("envio", c.envio ? euros(c.envio) : "Gratis"); pon("total", euros(c.total));
-    ["nombre", "email", "telefono", "direccion", "cp", "localidad"].forEach(function (k) { pon(k, val(k)); });
-    pon("provincia", c.provincia); pon("observaciones", val("observaciones") || "-");
-    pon("pago", enlace ? "Se le ha abierto el enlace de Square. Comprueba que está pagado." : "Sin enlace para este importe: mándaselo tú.");
+    var c = actual, cliente = {};
+    ["nombre", "email", "telefono", "direccion", "cp", "localidad", "observaciones"].forEach(function (k) { cliente[k] = val(k); });
+    var medidas = { ancho: c.ancho, alto: c.alto, fondo: c.fondo, filas: c.filas, columnas: c.columnas, apoyo: c.apoyo };
+    var ref = numero(JSON.stringify([medidas, c.provincia, cliente]));
+    enviar.disabled = true;
 
-    enviar.disabled = true; enviar.textContent = "Un momento…";
-    fetch("https://formsubmit.co/ajax/info@braser.es", { method: "POST", headers: { Accept: "application/json" }, body: datos })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!j || String(j.success) !== "true") throw new Error("formsubmit");
-        if (enlace) { location.href = enlace; return; }
-        terminado("Pedido recibido", "Tu número de pedido es " + ref + ". Te mandamos el enlace de pago a " + val("email") + " y empezamos en cuanto esté pagado.");
-        form.reset(); rotulo();
+    if (aqui()) {
+      cobrando = true; enviar.textContent = "Cobrando, no cierres la página…";
+      PAGO.cobrar({ ref: ref, producto: "estanteria", medidas: medidas, provincia: c.provincia, total: c.total, cliente: cliente })
+        .then(function (r) {
+          var fin = function () {
+            cobrando = false;
+            terminado("Pago recibido. Gracias", "Tu número de pedido es " + ref + ". Hemos cobrado " + euros(c.total) + " y te escribimos a " + val("email") + " con la fecha de entrega: lo normal es un mes.", r.recibo);
+            form.reset(); ultimo = { firma: "", ref: "" }; rotulo();
+          };
+          /* ya está cobrado: aunque falle el correo, el pedido entero queda en Square */
+          return avisar(c, ref, val, "PAGADO con tarjeta en Square. Pago " + r.pago, "Ya hemos cobrado tu pago con tarjeta.").then(fin, fin);
+        })
+        .catch(function (e) {
+          cobrando = false; rotulo();
+          if (e.duda) {
+            avisar(c, ref, val, "DUDOSO: se cortó la conexión al pagar con tarjeta. Mira en Square si está cobrado.", "Se ha cortado la conexión al pagar: lo miramos y te decimos.").catch(function () {});
+            return terminado("Falta comprobar tu pago", e.texto + " Tu número de pedido es " + ref + ".");
+          }
+          $("p-err").textContent = e.texto || "No se ha podido cobrar. Vuelve a intentarlo o llámanos al 655 33 19 55.";
+        });
+      return;
+    }
+
+    var trans = via() === "transferencia";
+    enviar.textContent = "Un momento…";
+    avisar(c, ref, val, trans ? "Transferencia: mándale el número de cuenta." : "Tarjeta: mándale el enlace de pago de Square.",
+      trans ? "En breve te mandamos el número de cuenta para la transferencia, y empezamos en cuanto llegue." : "En breve te mandamos el enlace para pagar con tarjeta, y empezamos en cuanto esté pagado.")
+      .then(function () {
+        terminado("Pedido recibido", "Tu número de pedido es " + ref + ". Te mandamos " + (trans ? "el número de cuenta" : "el enlace de pago") + " a " + val("email") + " y empezamos en cuanto " + (trans ? "llegue la transferencia." : "esté pagado."));
+        form.reset(); ultimo = { firma: "", ref: "" }; rotulo();
       })
       .catch(function () {
         rotulo();
         $("p-err").textContent = "No hemos podido registrar el pedido y no se ha cobrado nada. Vuelve a intentarlo o llámanos al 655 33 19 55.";
       });
   });
-  window.addEventListener("pageshow", function () { if (actual && pedido.open) rotulo(); });
 
   pintar();
 })();

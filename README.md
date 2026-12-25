@@ -10,12 +10,14 @@ Web estática (HTML, CSS y un poco de JavaScript). No necesita servidor ni base 
 | `aviso-legal.html` y `privacidad.html` | Textos legales (**hay que rellenar tu NIF y la dirección**, están marcados en amarillo) |
 | `productos.html` | Listado de productos propios |
 | `estanteria-acero.html` | Ficha de la estantería a medida, con el calculador de precio y peso |
-| `pago-recibido.html` | A donde vuelve el cliente después de pagar en Square |
+| `pago-recibido.html` | A donde vuelve el cliente después de pagar con un enlace de Square |
 | `condiciones-venta.html` | Condiciones de venta de los productos |
 | `404.html` | Página de error si alguien entra en un enlace que no existe |
 | `css/style.css` | Colores, tamaños y diseño |
 | `css/productos.css` | Diseño de los productos |
-| `js/estanteria.js` | Precios, envío, enlaces de pago y pedido de la estantería |
+| `js/tarifas.js` | Precios, medidas y envío de la estantería |
+| `js/estanteria.js` | Calculador, dibujo, fotos y pedido de la estantería |
+| `js/pago.js` y `pagos/` | Pago con tarjeta dentro de la web, con Square |
 | `js/main.js` | Menú del móvil, vídeo de portada y comprobación del formulario de presupuesto |
 | `img/` | Logo, fotos de portada (`portada.jpg` y `portada-movil.jpg`), dibujos de los servicios, icono e imagen para compartir |
 | `video/` | Vídeo de portada: `portada.mp4` (ordenador, horizontal) y `portada-movil.mp4` (móvil, vertical) |
@@ -69,18 +71,36 @@ El formulario manda cada solicitud a **info@braser.es** a través de FormSubmit 
 
 Si FormSubmit te da en ese correo una dirección con letras y números en lugar de tu email, puedes ponerla en `index.html` (en `action="https://formsubmit.co/..."`) para que tu correo no aparezca en el código de la web.
 
-## Estantería a medida: precios, envío y pagos
+## Estantería a medida: precios y envío
 
-Todo está al principio de `js/estanteria.js`:
+Todo está al principio de `js/tarifas.js`:
 
 - **`PUNTOS`**: precios con IVA de cuatro estanterías de referencia, según los m² de chapa. El resto se calcula en proporción.
 - **`EXTRA_M2`**: lo que cuesta cada m² de más en las grandes.
-- **`TARIFAS`**: los precios que se usan. El cálculo se lleva al más cercano, para no necesitar un enlace por cada medida.
+- **`TARIFAS`**: los precios que se usan. El cálculo se lleva al más cercano.
 - **`MEDIDAS`**: las medidas de los desplegables. La primera y la última marcan el mínimo y el máximo de «Otra medida».
 - **`ENVIO`** y **`PROVINCIAS`**: el precio del envío y las provincias donde es gratis (las que llevan `true`).
-- **`ENLACES`**: un enlace de pago de Square por cada importe total. Pega el enlace entre las comillas de su importe. Si falta alguno, el pedido llega igual por correo y el cliente recibe el aviso de que le mandarás el enlace.
 
-Cada pedido llega a info@braser.es con las medidas, el total y los datos de entrega **antes** de que el cliente pague. Comprueba en Square que está pagado antes de fabricar.
+Después de cambiar algo ahí, hay que volver a publicar también el servicio de pagos (`pagos/`), porque calcula el importe con el mismo archivo. Si no coinciden, no cobra y pide recargar la página.
+
+## Pagos
+
+El cliente elige **tarjeta** o **transferencia**. Cada pedido llega a info@braser.es con las medidas, el total, los datos de entrega y una línea **pago** que dice qué hay que hacer:
+
+- *Transferencia: mándale el número de cuenta.*
+- *Tarjeta: mándale el enlace de pago de Square.* (mientras el pago dentro de la web no esté conectado)
+- *PAGADO con tarjeta en Square.*
+- *DUDOSO: se cortó la conexión.* Hay que mirar en Square si está cobrado.
+
+No empieces a fabricar hasta ver el dinero en la cuenta o el pago en Square.
+
+### Conectar el pago con tarjeta dentro de la web
+
+- `js/pago.js` enseña el recuadro de la tarjeta, que es de Square. Se activa al rellenar `CLAVES` (tres datos públicos).
+- `pagos/worker.js` es el servicio que cobra. Se aloja gratis en Cloudflare Workers con la configuración de `pagos/wrangler.toml`.
+- La clave secreta de Square (**access token**) se pone en el panel de Cloudflare como secreto `SQUARE_TOKEN`. **Nunca en este repositorio**, que es público.
+- Para probar con dinero de mentira: se rellena `PRUEBAS` con los datos del Sandbox de Square y se entra en `estanteria-acero.html?pruebas`.
+- Al activarlo, hay que añadir en `privacidad.html` que se carga el formulario de Square, y ajustar «Pedido y pago» en `condiciones-venta.html`.
 
 ## Búsquedas a las que apunta cada página
 
