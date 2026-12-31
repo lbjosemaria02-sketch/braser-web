@@ -8,16 +8,17 @@ Web estática (HTML, CSS y un poco de JavaScript). No necesita servidor ni base 
 | --- | --- |
 | `index.html` | La página principal |
 | `aviso-legal.html` y `privacidad.html` | Textos legales (**hay que rellenar tu NIF y la dirección**, están marcados en amarillo) |
-| `productos.html` | Listado de productos propios |
-| `estanteria-acero.html` | Ficha de la estantería a medida, con el calculador de precio y peso |
+| `productos.html` | Equipamiento de soldadura: listado de productos |
+| `mesa-soldadura.html` y `borriqueta-soldadura.html` | Fichas de la mesa y de la borriqueta, con opciones, precio y reserva |
+| `estanteria-acero.html` | Solo redirige a `productos.html`. Los muebles están guardados en la rama `muebles-decoracion` |
 | `pago-recibido.html` | A donde vuelve el cliente después de pagar con un enlace de Square |
 | `condiciones-venta.html` | Condiciones de venta de los productos |
 | `404.html` | Página de error si alguien entra en un enlace que no existe |
 | `css/style.css` | Colores, tamaños y diseño |
 | `css/productos.css` | Diseño de los productos |
-| `js/tarifas.js` | Precios, medidas y envío de la estantería |
-| `js/estanteria.js` | Calculador, dibujo, fotos y pedido de la estantería |
-| `js/pago.js` y `pagos/` | Pago con tarjeta dentro de la web, con Square |
+| `js/soldadura.js` | Precios, envío, opciones y reserva de la mesa y la borriqueta |
+| `js/tarifas.js` | Tarifas antiguas de la estantería, que usa `pagos/worker.js` |
+| `js/pago.js` y `pagos/` | Pago con tarjeta dentro de la web, con Square. Ahora no se usa: las reservas no se cobran |
 | `js/main.js` | Menú del móvil, vídeo de portada y comprobación del formulario de presupuesto |
 | `img/` | Logo, fotos de portada (`portada.jpg` y `portada-movil.jpg`), dibujos de los servicios, icono e imagen para compartir |
 | `video/` | Vídeo de portada: `portada.mp4` (ordenador, horizontal) y `portada-movil.mp4` (móvil, vertical) |
@@ -71,7 +72,13 @@ El formulario manda cada solicitud a **info@braser.es** a través de FormSubmit 
 
 Si FormSubmit te da en ese correo una dirección con letras y números en lugar de tu email, puedes ponerla en `index.html` (en `action="https://formsubmit.co/..."`) para que tu correo no aparezca en el código de la web.
 
-## Estantería a medida: precios y envío
+## Mesa y borriqueta: precios y envío
+
+Al principio de `js/soldadura.js` están los precios con IVA, lo que suman las patas y las ruedas, y el envío por provincia. Si cambias el precio más bajo, cambia también el «Desde» de `index.html` y `productos.html`.
+
+El botón «Reservar» manda el pedido a info@braser.es y no cobra nada.
+
+## Estantería a medida: precios y envío (rama `muebles-decoracion`)
 
 Todo está al principio de `js/tarifas.js`:
 
@@ -83,7 +90,7 @@ Todo está al principio de `js/tarifas.js`:
 
 Después de cambiar algo ahí, hay que volver a publicar también el servicio de pagos (`pagos/`), porque calcula el importe con el mismo archivo. Si no coinciden, no cobra y pide recargar la página.
 
-## Pagos
+## Pagos (rama `muebles-decoracion`, ahora sin usar)
 
 El cliente elige **tarjeta** o **transferencia**. Cada pedido llega a info@braser.es con las medidas, el total, los datos de entrega y una línea **pago** que dice qué hay que hacer:
 
@@ -104,7 +111,8 @@ No empieces a fabricar hasta ver el dinero en la cuenta o el pago en Square.
 
 ## Búsquedas a las que apunta cada página
 
-- `estanteria-acero.html`: estantería industrial, estantería metálica a medida, mueble para vinilos y tocadiscos, separador de ambientes.
-- `productos.html`: muebles de estilo industrial.
+- `productos.html`: equipamiento de soldadura, mesas y borriquetas de soldadura en kit.
+- `mesa-soldadura.html`: mesa de soldadura perforada, mesa de soldadura en kit.
+- `borriqueta-soldadura.html`: borriqueta o caballete de soldadura perforado.
 
 Si cambias el título o el `<h1>` de una de estas páginas, deja esas palabras. Después, en Search Console, inspecciona la URL y pulsa «Solicitar indexación».
