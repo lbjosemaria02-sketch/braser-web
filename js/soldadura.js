@@ -13,9 +13,9 @@
   var PRODUCTOS = {
     mesa: {
       nombre: "Mesa de soldadura",
-      s: { medida: "1200 × 600 mm", chapa: 6, kit: 379, montada: 749, peso: 81, total: 109, agujeros: 253, envioKit: 89 },
-      m: { medida: "1200 × 800 mm", chapa: 6, kit: 449, montada: 849, peso: 97, total: 125, agujeros: 345, envioKit: 89 },
-      l: { medida: "1500 × 1000 mm", chapa: 8, kit: 849, montada: 1249, peso: 169, total: 197, agujeros: 551, envioKit: 129 }
+      s: { medida: "1200 × 600 mm", chapa: 6, kit: 379, montada: 749, peso: 82, total: 110, agujeros: 253, envioKit: 89 },
+      m: { medida: "1200 × 800 mm", chapa: 6, kit: 449, montada: 849, peso: 98, total: 126, agujeros: 345, envioKit: 89 },
+      l: { medida: "1500 × 1000 mm", chapa: 8, kit: 849, montada: 1249, peso: 170, total: 198, agujeros: 551, envioKit: 129 }
     },
     borr: {
       nombre: "Borriqueta de soldadura",
