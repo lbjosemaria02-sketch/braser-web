@@ -60,7 +60,6 @@
     var peso = lleva ? m.total : m.peso;
     actual = { modelo: $("modelo").value, medida: m.medida, chapa: m.chapa, formato: f, apoyo: apoyo, provincia: pv, precio: pr, envio: envio, total: pr + (envio || 0), peso: peso };
     $("apoyo").parentNode.classList.toggle("oculta", !lleva);
-    $("sin-patas").hidden = lleva;
     $("precio").textContent = neto(pr);
     $("precio-iva").textContent = euros(pr); $("d-iva").textContent = euros(pr);
     $("d-peso").textContent = peso + " kg aprox.";
@@ -73,12 +72,11 @@
     $("b-peso").textContent = "con IVA · " + m.medida;
     if (ev && ev.target.id === "provincia") $("fallo").textContent = "";
     if (ev && ev.target.id === "modelo") {
-      if (tipo === "mesa") {   /* una sola foto principal, que cambia con la medida */
-        var base = "img/productos/mesa-soldadura-" + { s: "1200x600", m: "1200x800", l: "1500x1000" }[actual.modelo];
+      /* una sola foto principal, que cambia con la medida */
+        var base = "img/productos/" + { mesa: { s: "mesa-soldadura-1200x600", m: "mesa-soldadura-1200x800", l: "mesa-soldadura-1500x1000" }, borr: { s: "borriqueta-soldadura-1200", m: "borriqueta-soldadura-1500", l: "borriqueta-soldadura-2000" } }[tipo][actual.modelo];
         fotos[0].dataset.grande = base + "-grande.jpg"; fotos[0].firstElementChild.src = base + ".jpg"; minis[0].firstElementChild.src = base + ".jpg";
         var gr = tira.querySelector("img"); gr.dataset.src = base + "-grande.jpg"; if (gr.src) gr.src = gr.dataset.src;
         ir(carrusel, 0);
-      } else ir(carrusel, $("modelo").selectedIndex);
     }
   }
   $("opciones").addEventListener("change", pintar);
@@ -156,7 +154,7 @@
       $("provincia").focus({ preventScroll: true });
       return;
     }
-    $("p-foto").src = fotos[tipo === "mesa" ? 0 : $("modelo").selectedIndex].firstElementChild.src;
+    $("p-foto").src = fotos[0].firstElementChild.src;
     $("p-resumen").textContent = describir(actual) + ". " + actual.peso + " kg aprox.";
     $("p-precio").textContent = euros(actual.precio);
     $("p-envio").textContent = euros(actual.envio) + " (" + actual.provincia + ")";

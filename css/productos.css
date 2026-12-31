@@ -280,3 +280,14 @@ dialog { color: var(--text); }
   .tamanos svg { grid-row: 1 / 7; margin: 0; align-self: center; }
   .tamanos button > :not(svg) { grid-column: 2; }
 }
+
+/* ---------- portada: los productos asoman nada más entrar ---------- */
+.hero .wrap { min-height: clamp(330px, calc(100vh - 380px), 640px); min-height: clamp(330px, calc(100svh - 380px), 640px); padding-top: 44px; padding-bottom: 78px; }
+.baja { position: absolute; left: 50%; bottom: 14px; z-index: 3; width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center; color: #fff; }
+.baja svg { width: 30px; height: 30px; }
+.escaparate { padding-top: 40px; scroll-margin-top: 90px; }
+@media (prefers-reduced-motion: no-preference) { .baja svg { animation: baja 1.8s ease-in-out infinite; } @keyframes baja { 50% { transform: translateY(7px); } } }
+@media (max-width: 760px) {
+  .hero .wrap { min-height: clamp(320px, calc(100vh - 350px), 560px); min-height: clamp(320px, calc(100svh - 350px), 560px); padding-top: 34px; padding-bottom: 70px; }
+  .escaparate { padding-top: 30px; }
+}
