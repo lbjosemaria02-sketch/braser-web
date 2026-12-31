@@ -40,6 +40,7 @@
 
   var tipo = document.body.dataset.producto, P = PRODUCTOS[tipo], actual = null;
   var FORMATO = { kit: tipo === "mesa" ? "kit sin patas" : "kit para soldar", kitp: "kit con patas", montada: "montada, soldada y pintada" };
+  function neto(n) { var p = (n / 1.21).toFixed(2).split("."); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + p[1] + " €"; }
   function euros(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
 
   Object.keys(PROVINCIAS).sort(function (a, b) { return a.localeCompare(b, "es"); }).forEach(function (p) { $("provincia").add(new Option(p, p)); });
@@ -60,17 +61,25 @@
     actual = { modelo: $("modelo").value, medida: m.medida, chapa: m.chapa, formato: f, apoyo: apoyo, provincia: pv, precio: pr, envio: envio, total: pr + (envio || 0), peso: peso };
     $("apoyo").parentNode.classList.toggle("oculta", !lleva);
     $("sin-patas").hidden = lleva;
-    $("precio").textContent = euros(pr);
+    $("precio").textContent = neto(pr);
+    $("precio-iva").textContent = euros(pr); $("d-iva").textContent = euros(pr);
     $("d-peso").textContent = peso + " kg aprox.";
     $("d-agujeros").textContent = m.agujeros + " de 16 mm";
     $("d-alto").textContent = lleva ? "90 cm, regulable" : "Según tus patas";
     $("d-envio").textContent = envio === null ? "Elige provincia" : euros(envio);
-    $("l-total").textContent = envio === null ? "Total sin envío" : "Total";
+    $("l-total").textContent = envio === null ? "Total con IVA, sin envío" : "Total con IVA";
     $("d-total").textContent = euros(actual.total);
     $("b-precio").textContent = euros(actual.total);
-    $("b-peso").textContent = m.medida + " · " + peso + " kg";
+    $("b-peso").textContent = "con IVA · " + m.medida;
     if (ev && ev.target.id === "provincia") $("fallo").textContent = "";
-    if (ev && ev.target.id === "modelo") ir(carrusel, $("modelo").selectedIndex);
+    if (ev && ev.target.id === "modelo") {
+      if (tipo === "mesa") {   /* una sola foto principal, que cambia con la medida */
+        var base = "img/productos/mesa-soldadura-" + { s: "1200x600", m: "1200x800", l: "1500x1000" }[actual.modelo];
+        fotos[0].dataset.grande = base + "-grande.jpg"; fotos[0].firstElementChild.src = base + ".jpg"; minis[0].firstElementChild.src = base + ".jpg";
+        var gr = tira.querySelector("img"); gr.dataset.src = base + "-grande.jpg"; if (gr.src) gr.src = gr.dataset.src;
+        ir(carrusel, 0);
+      } else ir(carrusel, $("modelo").selectedIndex);
+    }
   }
   $("opciones").addEventListener("change", pintar);
 
@@ -147,7 +156,7 @@
       $("provincia").focus({ preventScroll: true });
       return;
     }
-    $("p-foto").src = fotos[$("modelo").selectedIndex].firstElementChild.src;
+    $("p-foto").src = fotos[tipo === "mesa" ? 0 : $("modelo").selectedIndex].firstElementChild.src;
     $("p-resumen").textContent = describir(actual) + ". " + actual.peso + " kg aprox.";
     $("p-precio").textContent = euros(actual.precio);
     $("p-envio").textContent = euros(actual.envio) + " (" + actual.provincia + ")";
@@ -198,6 +207,20 @@
       .catch(function () { $("p-err").textContent = "No hemos podido registrar la reserva. Vuelve a intentarlo o llámanos al 655 33 19 55."; })
       .then(function () { enviar.disabled = false; enviar.textContent = "Enviar reserva"; });
   });
+
+  /* tarjetas de medida: eligen el modelo y vuelven a la ficha */
+  document.querySelectorAll("[data-elige]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("modelo").value = b.dataset.elige; pintar({ target: $("modelo") });
+      document.querySelector(".ficha").scrollIntoView({ behavior: suave ? "smooth" : "auto" });
+    });
+  });
+  /* el vídeo del láser se mueve solo cuando está a la vista */
+  var corte = document.querySelector(".laser video");
+  if (corte) {
+    if (!suave || !window.IntersectionObserver) corte.controls = true;
+    else new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = corte.play(); if (p) p.catch(function () { corte.controls = true; }); } else corte.pause(); }, { threshold: .25 }).observe(corte);
+  }
 
   pintar();
 })();

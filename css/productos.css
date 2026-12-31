@@ -228,3 +228,55 @@ dialog { color: var(--text); }
   .escaparate { padding: 44px 0 40px; }
 }
 @media (max-width: 900px) { .apaisada .carrusel img { aspect-ratio: 4 / 3; } .montaje { margin-top: 48px; } }
+
+/* ---------- precio con y sin IVA ---------- */
+.pieza .pie span { text-align: right; }
+.pieza .pie small { display: block; font-size: 14px; color: var(--muted); }
+.cab .precio > span { font-size: 32px; }
+.cab .precio small { display: block; margin: 2px 0 0; font-size: 16px; color: var(--ink); }
+
+/* ---------- argumentos de la mesa ---------- */
+.laser { margin-top: 84px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); background: #121214; color: #d8d8da; }
+.laser > div { padding: 40px clamp(28px, 6vw, 88px); align-self: center; }
+.laser h2 { color: #fff; font-size: clamp(28px, 3.6vw, 46px); font-weight: 500; line-height: 1.1; }
+.laser p { margin-top: 16px; font-size: 18px; max-width: 46ch; }
+.laser p + p { font-size: 15px; color: #a9a9ae; }
+.laser video { display: block; width: 100%; height: 540px; object-fit: cover; }
+.rasgos { margin-top: 84px; }
+.rasgos > h2, .tamanos h2, .incluye h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 500; line-height: 1.15; }
+.rasgo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: 44px; }
+.rasgo:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.rasgo:nth-of-type(even) img { order: 2; }
+.rasgo img, .incluye img { display: block; width: 100%; height: auto; }
+.rasgo h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 500; line-height: 1.2; }
+.rasgo p { margin-top: 12px; font-size: 17px; max-width: 48ch; }
+.rasgo p + p { color: var(--muted); font-size: 16px; }
+.tamanos { margin-top: 96px; }
+.tamanos > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+.tamanos button { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; text-align: left; padding: 22px; border: 1px solid var(--line); background: #fff; color: var(--text); font: 400 16px/1.45 "Barlow", Arial, sans-serif; cursor: pointer; transition: border-color .2s; }
+.tamanos button:hover, .tamanos button:focus-visible { border-color: var(--ink); }
+.tamanos svg { width: 100%; height: auto; margin-bottom: 18px; }
+.tamanos b { font-size: 20px; font-weight: 600; color: var(--ink); }
+.tamanos strong { margin-top: 12px; font-size: 20px; font-weight: 600; color: var(--ink); }
+.incluye { margin-top: 96px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.incluye h3 { margin-top: 20px; font-size: 17px; font-weight: 600; }
+.incluye ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.incluye li { position: relative; padding: 5px 0 5px 28px; font-size: 16.5px; }
+.incluye li::before { content: ""; position: absolute; left: 3px; top: 11px; width: 13px; height: 7px; border: solid var(--orange); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.incluye .no li::before { top: 16px; height: 0; border-width: 0 0 2px; border-color: var(--muted); transform: none; }
+.montaje h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 500; }
+@media (min-width: 901px) {
+  .ficha .izq { position: sticky; top: 90px; }
+}
+@media (max-width: 900px) {
+  .laser { margin: 52px -24px 0; grid-template-columns: minmax(0, 1fr); }
+  .laser > div { padding: 40px 24px 30px; }
+  .laser video { height: auto; aspect-ratio: 4 / 5; }
+  .rasgos, .tamanos, .incluye { margin-top: 60px; }
+  .rasgo, .rasgo:nth-of-type(even), .incluye { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 40px; }
+  .rasgo:nth-of-type(even) img { order: 0; }
+  .tamanos > div { grid-template-columns: minmax(0, 1fr); }
+  .tamanos button { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 18px; padding: 18px; }
+  .tamanos svg { grid-row: 1 / 7; margin: 0; align-self: center; }
+  .tamanos button > :not(svg) { grid-column: 2; }
+}

@@ -74,7 +74,7 @@ Si FormSubmit te da en ese correo una dirección con letras y números en lugar 
 
 ## Mesa y borriqueta: precios y envío
 
-Al principio de `js/soldadura.js` están los precios con IVA, lo que suman las patas y las ruedas, y el envío por provincia. Si cambias el precio más bajo, cambia también el «Desde» de `index.html` y `productos.html`.
+Al principio de `js/soldadura.js` están los precios con IVA (la web calcula el precio sin IVA), lo que suman las patas y las ruedas, y el envío por provincia. Si cambias el precio más bajo, cambia también el «Desde» de `index.html` y `productos.html`.
 
 El botón «Reservar» manda el pedido a info@braser.es y no cobra nada.
 
