@@ -291,3 +291,15 @@ dialog { color: var(--text); }
   .hero .wrap { min-height: clamp(320px, calc(100vh - 350px), 560px); min-height: clamp(320px, calc(100svh - 350px), 560px); padding-top: 34px; padding-bottom: 70px; }
   .escaparate { padding-top: 30px; }
 }
+
+/* ---------- escuadras y accesorios ---------- */
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; }
+.tres .pieza img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.tres .pieza .pie { display: block; }
+.tres .pieza .pie span { display: block; margin-top: 4px; text-align: left; }
+.tres .pieza h3 { font-size: 16px; }
+.tit2 { margin: 64px 0 26px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 400; }
+.escaparate .tres { margin-top: 44px; }
+.escs button img { display: block; width: 100%; height: auto; margin-bottom: 14px; }
+.d-desc { margin: 14px 0 0; font-size: 15.5px; color: var(--muted); }
+@media (max-width: 900px) { .tres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; } .escs button img { grid-row: 1 / 7; margin: 0; align-self: center; } }

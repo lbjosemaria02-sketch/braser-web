@@ -1,84 +1,80 @@
-/* Mesas y borriquetas de soldadura: precios, opciones, fotos y reserva */
+/* Mesas, borriquetas y escuadras de soldadura: precios, opciones, fotos y compra */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
 
   /* =====================================================================
-     PRECIOS (IVA incluido): lo que se toca para ajustar
-     kit = piezas para soldar · montada = soldada y pintada, con patas y pies
+     PRECIOS Y PORTES (IVA incluido): lo que se toca para ajustar.
      En la mesa, el kit va sin patas y PATAS es lo que se suma por ellas.
-     Si cambias un precio, cambia también el «Desde» de index.html y productos.html.
+     Si cambias un precio, cámbialo también en su enlace de Square.
      ===================================================================== */
-  var PATAS = 189, RUEDAS = 20;
+  var PATAS = 219, RUEDAS = 20;
   var PRODUCTOS = {
     mesa: {
       nombre: "Mesa de soldadura",
-      s: { medida: "1200 × 600 mm", chapa: 6, kit: 379, montada: 749, peso: 82, total: 110, agujeros: 253, envioKit: 89 },
-      m: { medida: "1200 × 800 mm", chapa: 6, kit: 449, montada: 849, peso: 98, total: 126, agujeros: 345, envioKit: 89 },
-      l: { medida: "1500 × 1000 mm", chapa: 8, kit: 849, montada: 1249, peso: 170, total: 198, agujeros: 551, envioKit: 129 }
+      s: { medida: "1200 × 600 mm", chapa: 6, kit: 449, peso: 85, total: 112, agujeros: 72, envio: 89 },
+      m: { medida: "1200 × 800 mm", chapa: 6, kit: 549, peso: 101, total: 129, agujeros: 96, envio: 99 },
+      l: { medida: "1500 × 1000 mm", chapa: 8, kit: 999, peso: 177, total: 204, agujeros: 150, envio: 129 }
     },
     borr: {
       nombre: "Borriqueta de soldadura",
-      s: { medida: "1200 mm", chapa: 6, kit: 529, montada: 729, total: 105, agujeros: 173, envioKit: 89 },
-      m: { medida: "1500 mm", chapa: 6, kit: 579, montada: 779, total: 111, agujeros: 215, envioKit: 89 },
-      l: { medida: "2000 mm", chapa: 6, kit: 639, montada: 839, total: 124, agujeros: 285, envioKit: 89 }
+      s: { medida: "1200 mm", chapa: 6, kit: 649, total: 106, agujeros: 80, envio: 99 },
+      m: { medida: "1500 mm", chapa: 6, kit: 699, total: 112, agujeros: 98, envio: 109 },
+      l: { medida: "2000 mm", chapa: 8, kit: 949, total: 143, agujeros: 128, envio: 129 }
+    },
+    esc: {
+      e200: { nombre: "Escuadra 200", medida: "200 × 200 × 50 mm", chapa: 4, kit: 18, peso: "2,1", envio: 9.9, desc: "La de diario. Dos caras perforadas a 90 grados y ranura en la vertical." },
+      e200s: { nombre: "Escuadra 200 sin esquina", medida: "200 × 200 × 50 mm", chapa: 4, kit: 18, peso: "1,9", envio: 9.9, desc: "Con el rincón libre, para soldar la junta sin soltar la pieza." },
+      e250: { nombre: "Escuadra 250 ancha", medida: "250 × 250 × 100 mm", chapa: 4, kit: 32, peso: "3,7", envio: 9.9, desc: "El doble de apoyo, para tubo grande y piezas pesadas." },
+      e500: { nombre: "Escuadra alta 500", medida: "250 × 500 × 50 mm", chapa: 4, kit: 45, peso: "5,4", envio: 9.9, desc: "Para montantes y patas. Úsala siempre atornillada a la mesa, porque suelta se cae de lado." },
+      e3c: { nombre: "Esquina de tres caras", medida: "250 × 250 × 250 mm", chapa: 4, kit: 55, peso: "5,7", envio: 9.9, desc: "Para unir tres tubos en una esquina, como en la base de una estructura." },
+      sop: { nombre: "Soporte para tornillo de banco", medida: "250 × 250 × 150 mm", chapa: 6, kit: 69, peso: "6,9", envio: 9.9, desc: "Se atornilla al lateral de la mesa, a ras del tablero. El tornillo de banco no va incluido." },
+      topes: { nombre: "Juego de 4 topes", medida: "de 50 a 125 mm", chapa: 4, kit: 15, peso: "0,5", envio: 9.9, desc: "Recto con ranura, en V, excéntrico y giratorio. No hay que soldarlos." },
+      pack4: { nombre: "Juego de 4 escuadras 200", medida: "200 × 200 × 50 mm", chapa: 4, kit: 65, peso: "8", envio: 9.9, desc: "Dos normales y dos sin esquina. Lo justo para empezar un marco." },
+      packall: { nombre: "Juego completo", medida: "6 piezas y 4 topes", chapa: "4 y 6", kit: 219, peso: "26", envio: 16.9, desc: "Las cuatro escuadras, la esquina de tres caras, el soporte para tornillo de banco y los 4 topes." }
     }
   };
-  var ENVIO_MONTADA = 149;
-  var ENVIO_CERCA = 49;     /* provincias marcadas con true */
-  var PROVINCIAS = {
-    "A Coruña": ["15"], "Álava": ["01"], "Albacete": ["02"], "Alicante": ["03"], "Almería": ["04"], "Asturias": ["33"],
-    "Ávila": ["05"], "Badajoz": ["06", true], "Barcelona": ["08"], "Bizkaia": ["48"], "Burgos": ["09"], "Cáceres": ["10", true],
-    "Cádiz": ["11"], "Cantabria": ["39"], "Castellón": ["12"], "Ciudad Real": ["13"], "Córdoba": ["14"], "Cuenca": ["16"],
-    "Gipuzkoa": ["20"], "Girona": ["17"], "Granada": ["18"], "Guadalajara": ["19"], "Huelva": ["21", true], "Huesca": ["22"],
-    "Jaén": ["23"], "La Rioja": ["26"], "León": ["24"], "Lleida": ["25"], "Lugo": ["27"], "Madrid": ["28"], "Málaga": ["29"],
-    "Murcia": ["30"], "Navarra": ["31"], "Ourense": ["32"], "Palencia": ["34"], "Pontevedra": ["36"], "Salamanca": ["37"],
-    "Segovia": ["40"], "Sevilla": ["41", true], "Soria": ["42"], "Tarragona": ["43"], "Teruel": ["44"], "Toledo": ["45"],
-    "Valencia": ["46"], "Valladolid": ["47"], "Zamora": ["49"], "Zaragoza": ["50"]
+  /* Enlaces de pago de Square. Sin enlace, el pedido llega igual y se manda el pago por email.
+     Claves: mesa-s-kit, mesa-s-pies, mesa-s-ruedas, borr-s-pies, borr-s-ruedas, esc-e200... */
+  var ENLACES = {
   };
   /* ===================================================================== */
 
-  var tipo = document.body.dataset.producto, P = PRODUCTOS[tipo], actual = null;
-  var FORMATO = { kit: tipo === "mesa" ? "kit sin patas" : "kit para soldar", kitp: "kit con patas", montada: "montada, soldada y pintada" };
-  function neto(n) { var p = (n / 1.21).toFixed(2).split("."); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + p[1] + " €"; }
-  function euros(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
+  var tipo = document.body.dataset.producto, P = PRODUCTOS[tipo], actual = null, esc = tipo === "esc";
+  function miles(t) { return t.replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function neto(n) { var p = (n / 1.21).toFixed(2).split("."); return miles(p[0]) + "," + p[1] + " €"; }
+  function euros(n) { var p = n.toFixed(2).split("."); return miles(p[0]) + (p[1] === "00" ? "" : "," + p[1]) + " €"; }
+  function poner(id, t) { if ($(id)) $(id).textContent = t; }
 
-  Object.keys(PROVINCIAS).sort(function (a, b) { return a.localeCompare(b, "es"); }).forEach(function (p) { $("provincia").add(new Option(p, p)); });
-  $("provincia").insertBefore(new Option("Elige provincia", "", true, true), $("provincia").firstChild);
-  $("provincia").value = "";
-
-  function describir(c) {
-    return P.nombre + " de " + c.medida + ", " + FORMATO[c.formato] + (c.apoyo ? ", con " + (c.apoyo === "ruedas" ? "ruedas con freno" : "pies regulables") : "");
-  }
   function pintar(ev) {
-    var m = P[$("modelo").value], f = $("formato").value, lleva = !(tipo === "mesa" && f === "kit");
-    var pr = f === "montada" ? m.montada : m.kit + (f === "kitp" ? PATAS : 0);
+    var k = $("modelo").value, m = P[k], f = $("formato") ? $("formato").value : "kit", lleva = tipo === "borr" || f === "kitp";
     var apoyo = lleva ? $("apoyo").value : "";
-    if (apoyo === "ruedas") pr += RUEDAS;
-    var pv = $("provincia").value;
-    var envio = pv ? (PROVINCIAS[pv][1] ? ENVIO_CERCA : f === "montada" ? ENVIO_MONTADA : m.envioKit) : null;
+    var pr = m.kit + (f === "kitp" ? PATAS : 0) + (apoyo === "ruedas" ? RUEDAS : 0);
     var peso = lleva ? m.total : m.peso;
-    actual = { modelo: $("modelo").value, medida: m.medida, chapa: m.chapa, formato: f, apoyo: apoyo, provincia: pv, precio: pr, envio: envio, total: pr + (envio || 0), peso: peso };
-    $("apoyo").parentNode.classList.toggle("oculta", !lleva);
-    $("precio").textContent = neto(pr);
-    $("precio-iva").textContent = euros(pr); $("d-iva").textContent = euros(pr);
-    $("d-peso").textContent = peso + " kg aprox.";
-    $("d-agujeros").textContent = m.agujeros + " de 16 mm";
-    $("d-alto").textContent = lleva ? "90 cm, regulable" : "Según tus patas";
-    $("d-envio").textContent = envio === null ? "Elige provincia" : euros(envio);
-    $("l-total").textContent = envio === null ? "Total con IVA, sin envío" : "Total con IVA";
-    $("d-total").textContent = euros(actual.total);
-    $("b-precio").textContent = euros(actual.total);
-    $("b-peso").textContent = "con IVA · " + m.medida;
-    if (ev && ev.target.id === "provincia") $("fallo").textContent = "";
+    var que = esc ? m.nombre + (k === "topes" ? "" : ", kit para soldar") :
+      P.nombre + " de " + m.medida + ", kit " + (tipo === "mesa" ? (lleva ? "con patas y " : "sin patas") : "con ") + (lleva ? (apoyo === "ruedas" ? "ruedas con freno" : "pies regulables") : "");
+    actual = { modelo: k, sku: tipo + "-" + k + (esc ? "" : "-" + (apoyo || "kit")), que: que, chapa: m.chapa, precio: pr, envio: m.envio, total: pr + m.envio, peso: peso };
+    if ($("apoyo")) $("apoyo").parentNode.classList.toggle("oculta", !lleva);
+    poner("precio", neto(pr)); poner("precio-iva", euros(pr));
+    poner("d-medida", m.medida); poner("d-chapa", m.chapa + " mm"); poner("d-desc", m.desc || "");
+    poner("d-peso", peso + " kg aprox."); poner("d-agujeros", m.agujeros + " de 16 mm");
+    poner("d-alto", lleva ? "90 cm, regulable" : "Según tus patas");
+    poner("d-envio", euros(m.envio)); poner("d-total", euros(actual.total)); poner("b-precio", euros(actual.total));
+    poner("b-peso", "con IVA y envío · " + (esc ? m.nombre : m.medida));
     if (ev && ev.target.id === "modelo") {
-      /* una sola foto principal, que cambia con la medida */
-        var base = "img/productos/" + { mesa: { s: "mesa-soldadura-1200x600", m: "mesa-soldadura-1200x800", l: "mesa-soldadura-1500x1000" }, borr: { s: "borriqueta-soldadura-1200", m: "borriqueta-soldadura-1500", l: "borriqueta-soldadura-2000" } }[tipo][actual.modelo];
-        fotos[0].dataset.grande = base + "-grande.jpg"; fotos[0].firstElementChild.src = base + ".jpg"; minis[0].firstElementChild.src = base + ".jpg";
-        var gr = tira.querySelector("img"); gr.dataset.src = base + "-grande.jpg"; if (gr.src) gr.src = gr.dataset.src;
-        ir(carrusel, 0);
+      /* las primeras fotos cambian con el modelo */
+      var base = "img/productos/", n = { s: 0, m: 1, l: 2 }[k];
+      var mias = esc ? [base + "escuadra-" + k + "-1", base + (/^(topes|pack)/.test(k) ? "escuadras-todas" : "escuadra-" + k + "-2")] :
+        [base + (tipo === "mesa" ? ["mesa-soldadura-1200x600", "mesa-soldadura-1200x800", "mesa-soldadura-1500x1000"] : ["borriqueta-soldadura-1200", "borriqueta-soldadura-1500", "borriqueta-soldadura-2000"])[n]];
+      var grandes = tira.querySelectorAll("img");
+      mias.forEach(function (b, i) {
+        fotos[i].dataset.grande = b + "-grande.jpg?v=" + V; fotos[i].firstElementChild.src = minis[i].firstElementChild.src = b + ".jpg?v=" + V;
+        grandes[i].dataset.src = b + "-grande.jpg?v=" + V; if (grandes[i].src) grandes[i].src = grandes[i].dataset.src;
+      });
+      ir(carrusel, 0);
     }
   }
+  var V = document.body.dataset.v || "1";
   $("opciones").addEventListener("change", pintar);
 
   /* ---------- fotos ---------- */
@@ -144,29 +140,28 @@
     if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); lejos(); pasar(tira, ev.key === "ArrowRight" ? 1 : -1); }
   });
 
-  /* ---------- reserva ---------- */
+  /* ---------- compra: los datos llegan por email y el pago se hace en Square ---------- */
   var pedido = $("pedido"), form = $("form-pedido"), enviar = $("enviar"), ref = "";
+  var FUERA = { "07": 1, "35": 1, "38": 1, "51": 1, "52": 1 };
 
   function abrir() {
-    if (!actual.provincia) {
-      $("fallo").textContent = "Elige la provincia de entrega para calcular el envío.";
-      $("provincia").scrollIntoView({ block: "center", behavior: suave ? "smooth" : "auto" });
-      $("provincia").focus({ preventScroll: true });
-      return;
-    }
     $("p-foto").src = fotos[0].firstElementChild.src;
-    $("p-resumen").textContent = describir(actual) + ". " + actual.peso + " kg aprox.";
+    $("p-resumen").textContent = actual.que + ". " + actual.peso + " kg aprox.";
     $("p-precio").textContent = euros(actual.precio);
-    $("p-envio").textContent = euros(actual.envio) + " (" + actual.provincia + ")";
+    $("p-envio").textContent = euros(actual.envio);
     $("p-total").textContent = euros(actual.total);
     $("p-err").textContent = "";
+    enviar.textContent = boton();
+    $("p-aviso").textContent = ENLACES[actual.sku] ? "Al continuar nos llegan tus datos de entrega y pasas a la página segura de Square para pagar con tarjeta." : "Nos llega tu pedido y te mandamos por email el enlace de Square para pagarlo con tarjeta.";
     pedido.showModal();
   }
+  function boton() { return ENLACES[actual.sku] ? "Ir a pagar " + euros(actual.total) : "Enviar pedido"; }
   $("comprar").addEventListener("click", abrir);
   $("comprar-barra").addEventListener("click", abrir);
   $("cerrar-pedido").addEventListener("click", function () { pedido.close(); });
   pedido.addEventListener("click", function (ev) { if (ev.target === pedido) pedido.close(); });
   pedido.addEventListener("close", function () { form.hidden = false; $("hecho").hidden = true; });
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) { enviar.disabled = false; enviar.textContent = boton(); } });
 
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -175,35 +170,42 @@
     var fallo = function (msg, campo) { $("p-err").textContent = msg; form.elements[campo].focus(); };
     if (!val("nombre")) return fallo("Pon tu nombre y apellidos.", "nombre");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("email"))) return fallo("Pon un email válido.", "email");
-    if (val("telefono").replace(/\D/g, "").length < 9) return fallo("Pon un teléfono para concertar la entrega.", "telefono");
+    if (val("telefono").replace(/\D/g, "").length < 9) return fallo("Pon un teléfono para la entrega.", "telefono");
     if (!val("direccion")) return fallo("Pon la dirección de entrega.", "direccion");
-    if (!/^\d{5}$/.test(val("cp"))) return fallo("El código postal son 5 cifras.", "cp");
-    if (val("cp").slice(0, 2) !== PROVINCIAS[actual.provincia][0]) return fallo("Ese código postal no es de " + actual.provincia + ". Revísalo o cambia la provincia.", "cp");
+    if (!/^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(val("cp"))) return fallo("Revisa el código postal: son 5 cifras.", "cp");
+    if (FUERA[val("cp").slice(0, 2)]) return fallo("En la web solo vendemos con envío a la península. Llámanos y vemos qué cuesta llevártelo.", "cp");
     if (!val("localidad")) return fallo("Pon la localidad.", "localidad");
+    if (!val("provincia")) return fallo("Pon la provincia.", "provincia");
     if (!form.elements.acepto.checked) return fallo("Tienes que aceptar las condiciones de venta.", "acepto");
     $("p-err").textContent = "";
-    var c = actual, datos = new FormData(), pon = function (k, v) { datos.append(k, v); };
+    var c = actual, enlace = ENLACES[c.sku], datos = {}, fd = new FormData();
     ref = ref || "S" + Date.now().toString(36).toUpperCase();
-    pon("_subject", "Reserva " + ref + ": " + describir(c) + ", " + euros(c.total));
-    pon("_template", "table");
-    pon("_autoresponse", "Hola, hemos recibido tu reserva " + ref + " en BRASER: " + describir(c) + ". Total: " + euros(c.total) + ", IVA y envío incluidos. No tienes que pagar nada todavía: te escribimos con la fecha de entrega y la carga máxima, y entonces decides. Si tienes cualquier duda, llámanos al 655 33 19 55.");
-    pon("_honey", val("_honey"));
-    pon("reserva", ref); pon("producto", describir(c)); pon("chapa", c.chapa + " mm"); pon("peso", c.peso + " kg");
-    pon("precio", euros(c.precio)); pon("envio", euros(c.envio)); pon("total", euros(c.total));
-    pon("pago", "SIN PAGAR. Prefiere " + form.elements.pago.value + ": " + (form.elements.pago.value === "tarjeta" ? "mándale el enlace de Square" : "mándale el número de cuenta") + " cuando confirmes fecha y carga máxima.");
-    ["nombre", "email", "telefono", "direccion", "cp", "localidad"].forEach(function (k) { pon(k, val(k)); });
-    pon("provincia", c.provincia); pon("observaciones", val("observaciones") || "-");
+    datos.pedido = ref; datos.producto = c.que; datos.chapa = c.chapa + " mm"; datos.peso = c.peso + " kg";
+    datos.precio = euros(c.precio); datos.envio = euros(c.envio); datos.total = euros(c.total);
+    ["nombre", "email", "telefono", "nif", "direccion", "cp", "localidad", "provincia"].forEach(function (k) { datos[k] = val(k) || "-"; });
+    datos.observaciones = val("observaciones") || "-";
+    fd.append("_subject", "Pedido " + ref + " SIN PAGAR TODAVÍA: " + c.que + ", " + euros(c.total));
+    fd.append("_template", "table");
+    fd.append("_honey", val("_honey"));
+    fd.append("estado", enlace ? "El cliente ha pasado a pagar en Square. No fabriques hasta ver el cobro en Square." : "SIN PAGAR. Mándale el enlace de pago de Square por email.");
+    Object.keys(datos).forEach(function (k) { fd.append(k, datos[k]); });
+    if (!enlace) fd.append("_autoresponse", "Hola, hemos recibido tu pedido " + ref + " en BRASER: " + c.que + ". Total: " + euros(c.total) + ", IVA y envío incluidos. Te mandamos por email el enlace para pagarlo con tarjeta y, en cuanto lo pagues, empezamos. Si tienes cualquier duda, llámanos al 655 33 19 55.");
     enviar.disabled = true; enviar.textContent = "Un momento…";
-    fetch("https://formsubmit.co/ajax/info@braser.es", { method: "POST", headers: { Accept: "application/json" }, body: datos, keepalive: true })
+    fetch("https://formsubmit.co/ajax/info@braser.es", { method: "POST", headers: { Accept: "application/json" }, body: fd, keepalive: true })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j || String(j.success) !== "true") throw new Error("formsubmit"); })
       .then(function () {
-        $("h-titulo").textContent = "Reserva recibida";
-        $("h-texto").textContent = "Tu número es " + ref + ". Te escribimos a " + val("email") + " con la fecha de entrega y la carga máxima. Hasta entonces no pagas nada.";
+        if (enlace) {
+          try { localStorage.setItem("braser-pedido", JSON.stringify(datos)); } catch (e) { /* sin almacenamiento no hay segundo aviso */ }
+          location.href = enlace;
+          return true;
+        }
+        $("h-titulo").textContent = "Pedido recibido";
+        $("h-texto").textContent = "Tu número es " + ref + ". Te mandamos a " + val("email") + " el enlace para pagarlo con tarjeta y, en cuanto lo pagues, empezamos.";
         form.hidden = true; $("hecho").hidden = false; pedido.scrollTop = 0; form.reset(); ref = "";
       })
-      .catch(function () { $("p-err").textContent = "No hemos podido registrar la reserva. Vuelve a intentarlo o llámanos al 655 33 19 55."; })
-      .then(function () { enviar.disabled = false; enviar.textContent = "Enviar reserva"; });
+      .catch(function () { $("p-err").textContent = "No hemos podido registrar el pedido y no se te ha cobrado nada. Vuelve a intentarlo o llámanos al 655 33 19 55."; })
+      .then(function (fuera) { if (!fuera) { enviar.disabled = false; enviar.textContent = boton(); } });
   });
 
   /* tarjetas de medida: eligen el modelo y vuelven a la ficha */
@@ -221,4 +223,6 @@
   }
 
   pintar();
+  var pide = new URLSearchParams(location.search).get("m");
+  if (pide && P[pide] && pide !== "nombre") { $("modelo").value = pide; pintar({ target: $("modelo") }); }
 })();
