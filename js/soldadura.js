@@ -23,15 +23,15 @@
       l: { medida: "2000 mm", chapa: 8, kit: 949, total: 143, agujeros: 128, envio: 129 }
     },
     esc: {
-      e200: { nombre: "Escuadra 200", medida: "200 × 200 × 50 mm", chapa: 4, kit: 18, peso: "2,1", envio: 9.9, desc: "La de diario. Dos caras perforadas a 90 grados y ranura en la vertical." },
-      e200s: { nombre: "Escuadra 200 sin esquina", medida: "200 × 200 × 50 mm", chapa: 4, kit: 18, peso: "1,9", envio: 9.9, desc: "Con el rincón libre, para soldar la junta sin soltar la pieza." },
-      e250: { nombre: "Escuadra 250 ancha", medida: "250 × 250 × 100 mm", chapa: 4, kit: 32, peso: "3,7", envio: 9.9, desc: "El doble de apoyo, para tubo grande y piezas pesadas." },
-      e500: { nombre: "Escuadra alta 500", medida: "250 × 500 × 50 mm", chapa: 4, kit: 45, peso: "5,4", envio: 9.9, desc: "Para montantes y patas. Úsala siempre atornillada a la mesa, porque suelta se cae de lado." },
-      e3c: { nombre: "Esquina de tres caras", medida: "250 × 250 × 250 mm", chapa: 4, kit: 55, peso: "5,7", envio: 9.9, desc: "Para unir tres tubos en una esquina, como en la base de una estructura." },
-      sop: { nombre: "Soporte para tornillo de banco", medida: "250 × 250 × 150 mm", chapa: 6, kit: 69, peso: "6,9", envio: 9.9, desc: "Se atornilla al lateral de la mesa, a ras del tablero. El tornillo de banco no va incluido." },
-      topes: { nombre: "Juego de 4 topes", medida: "de 50 a 125 mm", chapa: 4, kit: 15, peso: "0,5", envio: 9.9, desc: "Recto con ranura, en V, excéntrico y giratorio. No hay que soldarlos." },
-      pack4: { nombre: "Juego de 4 escuadras 200", medida: "200 × 200 × 50 mm", chapa: 4, kit: 65, peso: "8", envio: 9.9, desc: "Dos normales y dos sin esquina. Lo justo para empezar un marco." },
-      packall: { nombre: "Juego completo", medida: "6 piezas y 4 topes", chapa: "4 y 6", kit: 219, peso: "26", envio: 16.9, desc: "Las cuatro escuadras, la esquina de tres caras, el soporte para tornillo de banco y los 4 topes." }
+      e200: { nombre: "Escuadra 200", medida: "200 × 200 × 50 mm", chapa: 4, kit: 24, peso: "2,1", envio: 9.9, desc: "La de diario. Dos caras perforadas a 90 grados y ranura en la vertical." },
+      e200s: { nombre: "Escuadra 200 sin esquina", medida: "200 × 200 × 50 mm", chapa: 4, kit: 24, peso: "1,9", envio: 9.9, desc: "Con el rincón libre, para soldar la junta sin soltar la pieza." },
+      e250: { nombre: "Escuadra 250 ancha", medida: "250 × 250 × 100 mm", chapa: 4, kit: 45, peso: "3,7", envio: 9.9, desc: "El doble de apoyo, para tubo grande y piezas pesadas." },
+      e500: { nombre: "Escuadra alta 500", medida: "250 × 500 × 50 mm", chapa: 4, kit: 59, peso: "5,4", envio: 9.9, desc: "Para montantes y patas. Úsala siempre atornillada a la mesa, porque suelta se cae de lado." },
+      e3c: { nombre: "Esquina de tres caras", medida: "250 × 250 × 250 mm", chapa: 4, kit: 75, peso: "5,7", envio: 9.9, desc: "Para unir tres tubos en una esquina, como en la base de una estructura." },
+      sop: { nombre: "Soporte para tornillo de banco", medida: "250 × 250 × 150 mm", chapa: 6, kit: 79, peso: "6,9", envio: 9.9, desc: "Se atornilla al lateral de la mesa, a ras del tablero. El tornillo de banco no va incluido." },
+      topes: { nombre: "Juego de 4 topes", medida: "de 50 a 125 mm", chapa: 4, kit: 25, peso: "0,5", envio: 9.9, desc: "Recto con ranura, en V, excéntrico y giratorio. No hay que soldarlos." },
+      pack4: { nombre: "Juego de 4 escuadras 200", medida: "200 × 200 × 50 mm", chapa: 4, kit: 85, peso: "8", envio: 9.9, desc: "Dos normales y dos sin esquina. Lo justo para empezar un marco." },
+      packall: { nombre: "Juego completo", medida: "6 piezas y 4 topes", chapa: "4 y 6", kit: 289, peso: "26", envio: 16.9, desc: "Las cuatro escuadras, la esquina de tres caras, el soporte para tornillo de banco y los 4 topes." }
     }
   };
   /* Enlaces de pago de Square. Sin enlace, el pedido llega igual y se manda el pago por email.
