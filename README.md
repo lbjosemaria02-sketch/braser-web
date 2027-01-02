@@ -16,9 +16,10 @@ Web estática (HTML, CSS y un poco de JavaScript). No necesita servidor ni base 
 | `404.html` | Página de error si alguien entra en un enlace que no existe |
 | `css/style.css` | Colores, tamaños y diseño |
 | `css/productos.css` | Diseño de los productos |
-| `js/soldadura.js` | Precios, envío, opciones y reserva de la mesa y la borriqueta |
-| `js/tarifas.js` | Tarifas antiguas de la estantería, que usa `pagos/worker.js` |
-| `js/pago.js` y `pagos/` | Pago con tarjeta dentro de la web, con Square. Ahora no se usa: las reservas no se cobran |
+| `js/tienda.js` | **Precios, portes, soldado y códigos de descuento.** Lo usan la web y el servicio de cobro |
+| `js/carrito.js` | Carrito, datos de entrega y paso al pago |
+| `js/soldadura.js` | Fichas de producto: opciones y fotos |
+| `pagos/` | Servicio que crea el pago en Square con el total del carrito (Cloudflare Workers) |
 | `js/main.js` | Menú del móvil, vídeo de portada y comprobación del formulario de presupuesto |
 | `img/` | Logo, fotos de portada (`portada.jpg` y `portada-movil.jpg`), dibujos de los servicios, icono e imagen para compartir |
 | `video/` | Vídeo de portada: `portada.mp4` (ordenador, horizontal) y `portada-movil.mp4` (móvil, vertical) |

@@ -9,8 +9,10 @@ enabled = true
 
 [vars]
 SQUARE_API = "https://connect.squareup.com"
+# vacío: busca el punto de venta que se llama BRASER
 SQUARE_LOCAL = ""
 ORIGENES = "https://braser.es,https://www.braser.es"
+VUELTA = "https://braser.es/pago-recibido.html"
 
 # Copia para probar con dinero de mentira
 [env.pruebas]
@@ -18,5 +20,7 @@ name = "braser-pagos-pruebas"
 
 [env.pruebas.vars]
 SQUARE_API = "https://connect.squareupsandbox.com"
+# vacío: busca el punto de venta que se llama BRASER
 SQUARE_LOCAL = ""
 ORIGENES = "https://braser.es,https://www.braser.es"
+VUELTA = "https://braser.es/pago-recibido.html"

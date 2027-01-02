@@ -1,12 +1,14 @@
-/* Al volver de Square: avisa al taller de que el pedido se ha pagado, con los datos de entrega */
+/* Al volver de Square: vacía el carrito y avisa al taller de que el pedido se ha pagado */
 (function () {
   "use strict";
-  var q = new URLSearchParams(location.search), pago = q.get("orderId") || q.get("transactionId"), d = null;
-  try { d = JSON.parse(localStorage.getItem("braser-pedido")); } catch (e) { d = null; }
-  if (!pago || !d || !d.pedido) return;
-  document.getElementById("numero").textContent = "Tu número de pedido es " + d.pedido + ": " + d.producto + ".";
+  var q = new URLSearchParams(location.search), pago = q.get("orderId") || q.get("transactionId"), p = null;
+  try { p = JSON.parse(localStorage.getItem("braser-pedido")); } catch (e) { p = null; }
+  if (!pago || !p || !p.datos) return;
+  var d = p.datos;
+  document.getElementById("numero").textContent = "Tu número de pedido es " + d.pedido + ": " + p.corto + ".";
+  try { localStorage.removeItem("braser-carrito"); } catch (e) { /* nada que vaciar */ }
   var fd = new FormData();
-  fd.append("_subject", "Pedido " + d.pedido + " PAGADO: " + d.producto + ", " + d.total);
+  fd.append("_subject", "Pedido " + d.pedido + " PAGADO: " + p.corto + ", " + d.total);
   fd.append("_template", "table");
   fd.append("estado", "El cliente ha vuelto de Square con el pago terminado. Comprueba el cobro en Square antes de fabricar.");
   fd.append("numero_en_square", pago);
