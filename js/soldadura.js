@@ -29,9 +29,15 @@
       e500: { nombre: "Escuadra alta 500", medida: "250 × 500 × 50 mm", chapa: 4, kit: 59, peso: "5,4", envio: 9.9, desc: "Para montantes y patas. Úsala siempre atornillada a la mesa, porque suelta se cae de lado." },
       e3c: { nombre: "Esquina de tres caras", medida: "250 × 250 × 250 mm", chapa: 4, kit: 75, peso: "5,7", envio: 9.9, desc: "Para unir tres tubos en una esquina, como en la base de una estructura." },
       sop: { nombre: "Soporte para tornillo de banco", medida: "250 × 250 × 150 mm", chapa: 6, kit: 79, peso: "6,9", envio: 9.9, desc: "Se atornilla al lateral de la mesa, a ras del tablero. El tornillo de banco no va incluido." },
-      topes: { nombre: "Juego de 4 topes", medida: "de 50 a 125 mm", chapa: 4, kit: 25, peso: "0,5", envio: 9.9, desc: "Recto con ranura, en V, excéntrico y giratorio. No hay que soldarlos." },
+      topes: { nombre: "Juego de 4 topes", medida: "de 50 a 125 mm", chapa: 8, kit: 25, peso: "1", envio: 9.9, desc: "Recto con ranura, en V, excéntrico y giratorio. No hay que soldarlos." },
+      gir: { nombre: "Escuadra giratoria", medida: "250 × 183 × 100 mm", chapa: 4, kit: 35, peso: "2", envio: 9.9, desc: "Gira hasta 45 grados a cada lado, con los ángulos grabados, y se fija con dos tornillos. A cero es una escuadra de 90 con diez agujeros para atornillarle otras piezas." },
+      angulos: { nombre: "Bloque de ángulos", medida: "175 × 165 × 50 mm", chapa: 4, kit: 27, peso: "1,3", envio: 9.9, desc: "90, 60, 45 y 30 grados en una sola pieza, según la cara en que la apoyes. Arriba lleva una V para tubo redondo." },
+      bloque: { nombre: "Bloque de apoyo", medida: "200 × 100 × 50 mm", chapa: 4, kit: 27, peso: "1,4", envio: 9.9, desc: "Levanta la pieza 50, 100 o 200 mm según cómo lo pongas. Por un extremo tiene una V para tubo redondo." },
+      planas: { nombre: "Juego de 4 planas", medida: "regla de 400 mm, T, L y plantilla de ángulos", chapa: 8, kit: 45, peso: "4", envio: 9.9, desc: "Se atornillan a la mesa como tope y sirven para medir y marcar: la regla, la T y la L llevan los milímetros grabados, y la plantilla da 90, 60, 45 y 30 grados. No hay que soldarlas." },
+      galgas: { nombre: "Juego de 12 galgas", medida: "60 × 80 mm", chapa: "de 1 a 6", kit: 19, peso: "1,1", envio: 9.9, desc: "Dos de cada grosor, para calzar y nivelar sin sacar el tornillo. Las esquinas miden el cordón de soldadura, de 3 a 12 mm. No hay que soldarlas." },
+      antorcha: { nombre: "Soporte de antorcha y herramientas", medida: "250 × 115 × 100 mm", chapa: 4, kit: 29, peso: "1,7", envio: 9.9, desc: "Se atornilla al lateral de la mesa. Sitio para la antorcha, la piqueta, el cepillo, los alicates, las boquillas y las llaves allen." },
       pack4: { nombre: "Juego de 4 escuadras 200", medida: "200 × 200 × 50 mm", chapa: 4, kit: 85, peso: "8", envio: 9.9, desc: "Dos normales y dos sin esquina. Lo justo para empezar un marco." },
-      packall: { nombre: "Juego completo", medida: "6 piezas y 4 topes", chapa: "4 y 6", kit: 289, peso: "26", envio: 16.9, desc: "Las cuatro escuadras, la esquina de tres caras, el soporte para tornillo de banco y los 4 topes." }
+      packall: { nombre: "Juego completo", medida: "6 piezas y 4 topes", chapa: "4, 6 y 8", kit: 289, peso: "27", envio: 16.9, desc: "Las cuatro escuadras, la esquina de tres caras, el soporte para tornillo de banco y los 4 topes." }
     }
   };
   /* Enlaces de pago de Square. Sin enlace, el pedido llega igual y se manda el pago por email.
@@ -51,7 +57,7 @@
     var apoyo = lleva ? $("apoyo").value : "";
     var pr = m.kit + (f === "kitp" ? PATAS : 0) + (apoyo === "ruedas" ? RUEDAS : 0);
     var peso = lleva ? m.total : m.peso;
-    var que = esc ? m.nombre + (k === "topes" ? "" : ", kit para soldar") :
+    var que = esc ? m.nombre + (/^(topes|planas|galgas)$/.test(k) ? "" : ", kit para soldar") :
       P.nombre + " de " + m.medida + ", kit " + (tipo === "mesa" ? (lleva ? "con patas y " : "sin patas") : "con ") + (lleva ? (apoyo === "ruedas" ? "ruedas con freno" : "pies regulables") : "");
     actual = { modelo: k, sku: tipo + "-" + k + (esc ? "" : "-" + (apoyo || "kit")), que: que, chapa: m.chapa, precio: pr, envio: m.envio, total: pr + m.envio, peso: peso };
     if ($("apoyo")) $("apoyo").parentNode.classList.toggle("oculta", !lleva);
@@ -64,7 +70,7 @@
     if (ev && ev.target.id === "modelo") {
       /* las primeras fotos cambian con el modelo */
       var base = "img/productos/", n = { s: 0, m: 1, l: 2 }[k];
-      var mias = esc ? [base + "escuadra-" + k + "-1", base + (/^(topes|pack)/.test(k) ? "escuadras-todas" : "escuadra-" + k + "-2")] :
+      var mias = esc ? [base + "escuadra-" + k + "-1", base + (/^(planas|galgas)$/.test(k) ? "escuadras-accesorios" : /^(topes|pack)/.test(k) ? "escuadras-todas" : "escuadra-" + k + "-2")] :
         [base + (tipo === "mesa" ? ["mesa-soldadura-1200x600", "mesa-soldadura-1200x800", "mesa-soldadura-1500x1000"] : ["borriqueta-soldadura-1200", "borriqueta-soldadura-1500", "borriqueta-soldadura-2000"])[n]];
       var grandes = tira.querySelectorAll("img");
       mias.forEach(function (b, i) {
